@@ -6,6 +6,27 @@ A full-stack SaaS starter: authentication, plan-based subscriptions, usage quota
 
 Built with **Node.js + Express + SQLite** (`node:sqlite`, no native modules). The frontend is plain HTML/CSS/JS served by Express, so there is no build step.
 
+## System Architecture
+
+End-to-end DevSecOps architecture integrating automated CI/CD,
+security scanning, GitOps, AWS EKS, progressive delivery,
+runtime security, and observability.
+
+<div align="center">
+  <a href="docs/architecture/SaaS_Enterprise_Architecture.svg">
+    <img
+      src="docs/architecture/SaaS_Enterprise_Architecture.svg"
+      alt="SaaS Web Application - DevSecOps and AWS EKS Architecture"
+      width="100%"
+    />
+  </a>
+</div>
+
+> Click the architecture diagram to view it in full resolution.
+
+For infrastructure provisioning and deployment instructions,
+see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Features
 
 - **Authentication** — register, login, logout with bcrypt-hashed passwords and httpOnly JWT cookies
