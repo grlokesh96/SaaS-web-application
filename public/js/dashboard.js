@@ -19,8 +19,8 @@ async function request(url, options = {}) {
     window.location.assign("/login");
     throw new Error("Session expired");
   }
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error?.message ?? "Request failed");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((typeof data.error === "string" ? data.error : data.error?.message) ?? "Request failed");
   return data;
 }
 
@@ -74,8 +74,8 @@ async function load() {
   $("usage-percent").textContent = u.percent + "%";
   $("usage-bar").value = Math.min(100, Math.max(0, u.percent));
   $("history").replaceChildren();
-  const max = Math.max(1, ...stats.history.map((entry) => entry.count));
-  for (const entry of stats.history) {
+  const max = Math.max(1, ...(stats.history ?? []).map((entry) => entry.count));
+  for (const entry of stats.history ?? []) {
     const label = node("label", entry.month + " · " + entry.count.toLocaleString() + " calls");
     const bar = document.createElement("progress");
     bar.max = max;
@@ -83,7 +83,7 @@ async function load() {
     bar.setAttribute("aria-label", label.textContent);
     $("history").append(label, bar);
   }
-  if (!stats.history.length) $("history").textContent = "No recorded usage yet.";
+  if (!stats.history?.length) $("history").textContent = "No recorded usage yet.";
   $("subscription-summary").textContent = stats.user.planName + " · " + (stats.subscription?.status ?? "Free account");
   $("cancel-plan").disabled = !stats.subscription;
   $("plan-grid").replaceChildren();
