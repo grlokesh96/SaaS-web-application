@@ -72,6 +72,17 @@ async function load() {
   $("usage-label").textContent = u.used.toLocaleString() + " / " + u.quota.toLocaleString() + " calls · " + u.month;
   $("usage-percent").textContent = u.percent + "%";
   $("usage-bar").value = Math.min(100, Math.max(0, u.percent));
+  $("history").replaceChildren();
+  const max = Math.max(1, ...stats.history.map((entry) => entry.count));
+  for (const entry of stats.history) {
+    const label = node("label", entry.month + " · " + entry.count.toLocaleString() + " calls");
+    const bar = document.createElement("progress");
+    bar.max = max;
+    bar.value = entry.count;
+    bar.setAttribute("aria-label", label.textContent);
+    $("history").append(label, bar);
+  }
+  if (!stats.history.length) $("history").textContent = "No recorded usage yet.";
   $("subscription-summary").textContent = stats.user.planName + " · " + (stats.subscription?.status ?? "Free account");
   $("cancel-plan").disabled = !stats.subscription;
   $("plan-grid").replaceChildren();
