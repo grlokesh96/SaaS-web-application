@@ -86,7 +86,12 @@
         <section class="panel" id="settings" data-panel hidden>
           <h2>Account profile</h2>
           <dl class="profile-grid" id="profile"></dl>
-          <p class="muted small">Profile editing and password changes are not available in this version.</p>
+          <form id="profile-form">
+            <label for="profile-name">Display name</label>
+            <input id="profile-name" required maxlength="80" />
+            <button class="btn primary" type="submit">Save profile</button>
+          </form>
+          <p class="muted small">Email and password changes are not available in this version.</p>
           <h2>Appearance</h2>
           <p class="muted">Use the theme control in the sidebar to change your appearance.</p>
         </section>
