@@ -56,6 +56,7 @@ async function load() {
   ]);
   account = me.user;
   $("nav-email").textContent = account.email;
+  $("profile-name").value = account.name;
   $("api-key").value = account.apiKey;
   const u = stats.usage;
   $("stat-grid").replaceChildren();
@@ -164,6 +165,16 @@ $("pg-call").addEventListener("click", () => perform(async () => {
   $("pg-output").textContent = JSON.stringify(result, null, 2);
   await load();
 }));
+$("profile-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  perform(async () => {
+    await request("/api/auth/profile", {
+      method: "PATCH",
+      body: JSON.stringify({ name: $("profile-name").value }),
+    });
+    await load();
+  });
+});
 window.addEventListener("hashchange", view);
 view();
 perform(load);
