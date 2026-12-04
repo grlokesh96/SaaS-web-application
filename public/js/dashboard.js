@@ -19,8 +19,11 @@ async function request(url, options = {}) {
     window.location.assign("/login");
     throw new Error("Session expired");
   }
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error?.message ?? "Request failed");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok)
+    throw new Error(
+      (typeof data.error === "string" ? data.error : data.error?.message) ?? "Request failed",
+    );
   return data;
 }
 
@@ -70,12 +73,13 @@ async function load() {
     card.append(node("div", label, "label"), node("div", value, "value"));
     $("stat-grid").append(card);
   }
-  $("usage-label").textContent = u.used.toLocaleString() + " / " + u.quota.toLocaleString() + " calls · " + u.month;
+  $("usage-label").textContent =
+    u.used.toLocaleString() + " / " + u.quota.toLocaleString() + " calls · " + u.month;
   $("usage-percent").textContent = u.percent + "%";
   $("usage-bar").value = Math.min(100, Math.max(0, u.percent));
   $("history").replaceChildren();
-  const max = Math.max(1, ...stats.history.map((entry) => entry.count));
-  for (const entry of stats.history) {
+  const max = Math.max(1, ...(stats.history ?? []).map((entry) => entry.count));
+  for (const entry of stats.history ?? []) {
     const label = node("label", entry.month + " · " + entry.count.toLocaleString() + " calls");
     const bar = document.createElement("progress");
     bar.max = max;
@@ -83,15 +87,20 @@ async function load() {
     bar.setAttribute("aria-label", label.textContent);
     $("history").append(label, bar);
   }
-  if (!stats.history.length) $("history").textContent = "No recorded usage yet.";
-  $("subscription-summary").textContent = stats.user.planName + " · " + (stats.subscription?.status ?? "Free account");
+  if (!stats.history?.length) $("history").textContent = "No recorded usage yet.";
+  $("subscription-summary").textContent =
+    stats.user.planName + " · " + (stats.subscription?.status ?? "Free account");
   $("cancel-plan").disabled = !stats.subscription;
   $("plan-grid").replaceChildren();
   for (const p of catalog.plans) {
     const card = node("article", "", "card");
     const list = node("ul", "");
     for (const feature of p.features) list.append(node("li", feature));
-    const button = node("button", p.id === account.plan ? "Current plan" : "Switch plan", "btn primary");
+    const button = node(
+      "button",
+      p.id === account.plan ? "Current plan" : "Switch plan",
+      "btn primary",
+    );
     button.disabled = p.id === account.plan;
     button.addEventListener("click", () => {
       if (window.confirm("Switch to " + p.name + "? Demo billing only.")) {
@@ -104,11 +113,21 @@ async function load() {
         });
       }
     });
-    card.append(node("h3", p.name), node("div", price(p.price_cents) + " / month", "price"), list, button);
+    card.append(
+      node("h3", p.name),
+      node("div", price(p.price_cents) + " / month", "price"),
+      list,
+      button,
+    );
     $("plan-grid").append(card);
   }
   $("profile").replaceChildren();
-  for (const [label, value] of [["Name", account.name], ["Email", account.email], ["Status", account.status], ["Created", account.createdAt]]) {
+  for (const [label, value] of [
+    ["Name", account.name],
+    ["Email", account.email],
+    ["Status", account.status],
+    ["Created", account.createdAt],
+  ]) {
     $("profile").append(node("dt", label), node("dd", value));
   }
 }
@@ -133,10 +152,12 @@ $("reveal-key").addEventListener("click", () => {
   $("api-key").type = hidden ? "text" : "password";
   $("reveal-key").textContent = hidden ? "Hide" : "Reveal";
 });
-$("copy-key").addEventListener("click", () => perform(async () => {
-  if (!account) throw new Error("Account not loaded");
-  await navigator.clipboard.writeText(account.apiKey);
-}));
+$("copy-key").addEventListener("click", () =>
+  perform(async () => {
+    if (!account) throw new Error("Account not loaded");
+    await navigator.clipboard.writeText(account.apiKey);
+  }),
+);
 $("cancel-plan").addEventListener("click", () => {
   if (window.confirm("Cancel demo subscription and return to Free?")) {
     perform(async () => {
@@ -145,26 +166,30 @@ $("cancel-plan").addEventListener("click", () => {
     });
   }
 });
-$("logout").addEventListener("click", () => perform(async () => {
-  await request("/api/auth/logout", { method: "POST" });
-  window.location.assign("/");
-}));
-$("pg-call").addEventListener("click", () => perform(async () => {
-  if (!account) throw new Error("Account not loaded");
-  let value = $("pg-value").value;
-  try {
-    value = JSON.parse(value);
-  } catch {
-    // Plain text is also accepted.
-  }
-  const result = await request("/api/v1/data", {
-    method: "POST",
-    headers: { "X-API-Key": account.apiKey },
-    body: JSON.stringify({ value }),
-  });
-  $("pg-output").textContent = JSON.stringify(result, null, 2);
-  await load();
-}));
+$("logout").addEventListener("click", () =>
+  perform(async () => {
+    await request("/api/auth/logout", { method: "POST" });
+    window.location.assign("/");
+  }),
+);
+$("pg-call").addEventListener("click", () =>
+  perform(async () => {
+    if (!account) throw new Error("Account not loaded");
+    let value = $("pg-value").value;
+    try {
+      value = JSON.parse(value);
+    } catch {
+      // Plain text is also accepted.
+    }
+    const result = await request("/api/v1/data", {
+      method: "POST",
+      headers: { "X-API-Key": account.apiKey },
+      body: JSON.stringify({ value }),
+    });
+    $("pg-output").textContent = JSON.stringify(result, null, 2);
+    await load();
+  }),
+);
 $("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
   perform(async () => {
