@@ -78,6 +78,20 @@ router.get(
   }),
 );
 
+router.patch(
+  "/profile",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    if (!req.is("application/json") || req.get("sec-fetch-site") === "cross-site") {
+      throw new ApiError(403, "Invalid request origin", "invalid_origin");
+    }
+    const name = stringOf(req.body, "name", { min: 1, max: 80 });
+    db.prepare("UPDATE users SET name = ? WHERE id = ?").run(name, req.user.id);
+    const user = db.prepare("SELECT * FROM users WHERE id = ?").get(req.user.id);
+    res.set("Cache-Control", "no-store").json({ user: publicUser(user) });
+  }),
+);
+
 export function publicUser(user) {
   const plan = getPlan(user.plan_id);
   return {

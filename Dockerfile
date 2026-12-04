@@ -32,6 +32,7 @@ COPY --from=deps /app/node_modules ./node_modules
 # Copy application source
 COPY --chown=node:node package.json package-lock.json ./
 COPY --chown=node:node src ./src
+COPY --chown=node:node public ./public
 
 # Create application data directory
 RUN mkdir -p /app/data \

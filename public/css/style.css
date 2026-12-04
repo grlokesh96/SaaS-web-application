@@ -474,3 +474,122 @@ footer {
     gap: 12px;
   }
 }
+
+/* Enterprise workspace */
+.workspace .dashboard {
+  max-width: 1440px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+}
+.workspace .sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.workspace .sidebar nav {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.workspace .sidebar .active {
+  box-shadow: inset 3px 0 var(--primary);
+}
+.workspace main {
+  min-width: 0;
+}
+.workspace-header {
+  margin-bottom: 20px;
+}
+.workspace #status {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.workspace .stat {
+  background: var(--card);
+  min-width: 0;
+}
+.workspace .stat .value {
+  overflow-wrap: anywhere;
+}
+.usage-panel,
+.plan-grid {
+  margin-top: 24px;
+}
+.usage-layout {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+.usage-ring {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  aspect-ratio: 1;
+  border: 8px solid var(--border);
+  border-radius: 50%;
+}
+.usage-ring strong {
+  font-size: 2rem;
+}
+.workspace progress {
+  width: 100%;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.workspace .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 2fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.profile-grid dt {
+  color: var(--muted);
+}
+.workspace dd,
+.workspace #nav-email {
+  overflow-wrap: anywhere;
+}
+.workspace pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workspace [hidden] {
+  display: none;
+}
+.workspace :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .workspace .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
+    gap: 20px;
+  }
+  .workspace .sidebar {
+    position: static;
+  }
+  .workspace .sidebar nav {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .workspace .grid,
+  .workspace .stat-grid,
+  .usage-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .usage-ring {
+    width: 140px;
+  }
+}
