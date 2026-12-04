@@ -36,6 +36,7 @@ router.get(
         features: JSON.parse(plan.features),
         priceCents: plan.price_cents,
       },
+      history: db.prepare("SELECT month, count FROM usage WHERE user_id = ? ORDER BY month DESC LIMIT 12").all(user.id).reverse(),
       subscription: subscription
         ? {
             status: subscription.status,
