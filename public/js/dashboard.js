@@ -20,7 +20,10 @@ async function request(url, options = {}) {
     throw new Error("Session expired");
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((typeof data.error === "string" ? data.error : data.error?.message) ?? "Request failed");
+  if (!res.ok)
+    throw new Error(
+      (typeof data.error === "string" ? data.error : data.error?.message) ?? "Request failed",
+    );
   return data;
 }
 
