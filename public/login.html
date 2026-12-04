@@ -36,27 +36,27 @@
           <a href="/#features">Explore the platform</a>
         </aside>
         <div class="form-wrap">
-        <h1>Welcome back</h1>
-        <p class="sub">Log in to your account.</p>
-        <div class="error" id="error"></div>
-        <form id="login-form">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required autocomplete="email" />
-          <label for="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            required
-            autocomplete="current-password"
-          />
-          <button class="btn primary" type="submit" style="width: 100%; margin-top: 20px">
-            Log in
-          </button>
-        </form>
-        <p class="small muted" style="margin-top: 16px">
-          No account? <a href="/register">Create one</a>.
-        </p>
+          <h1>Welcome back</h1>
+          <p class="sub">Log in to your account.</p>
+          <div class="error" id="error" role="alert"></div>
+          <form id="login-form">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+            />
+            <button class="btn primary" type="submit" style="width: 100%; margin-top: 20px">
+              Log in
+            </button>
+          </form>
+          <p class="small muted" style="margin-top: 16px">
+            No account? <a href="/register">Create one</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -65,8 +65,11 @@
     <script>
       const form = document.getElementById("login-form");
       const errorBox = document.getElementById("error");
+      const submitButton = form.querySelector('button[type="submit"]');
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (submitButton.disabled) return;
+        submitButton.disabled = true;
         errorBox.style.display = "none";
         try {
           await submitAuth("/api/auth/login", {
@@ -76,6 +79,8 @@
         } catch (err) {
           errorBox.textContent = err.message;
           errorBox.style.display = "block";
+        } finally {
+          submitButton.disabled = false;
         }
       });
     </script>
