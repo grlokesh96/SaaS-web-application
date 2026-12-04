@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Acme SaaS — Sell a subscription, not a license</title>
+    <title>Nexora — Build faster. Scale smarter.</title>
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/nexora.css" />
     <script src="/js/theme.js"></script>
   </head>
-  <body>
+  <body class="marketing">
     <div class="container">
       <nav class="nav">
-        <a class="brand" href="/">Acme<span>SaaS</span></a>
+        <a class="brand" href="/">Nexora<span>.</span></a>
         <div class="nav-links">
           <a href="/#features">Features</a>
           <a href="/#pricing">Pricing</a>
@@ -29,20 +30,45 @@
       </nav>
 
       <section class="hero">
-        <h1>Ship your SaaS with<br />auth, billing &amp; quotas out of the box.</h1>
+        <div class="eyebrow">DEVELOPER WORKSPACE / OPEN SOURCE</div>
+        <h1>Build faster.<br />Scale smarter.</h1>
         <p>
-          A batteries-included starter: JWT auth, plan-based subscriptions, usage tracking, a
-          rate-limited REST API, and a dashboard — all in one codebase.
+          Authentication, subscription plans, API credentials and usage analytics in one lightweight
+          developer workspace.
         </p>
         <div class="cta">
           <a class="btn primary" href="/register">Get started free</a>
           <a
             class="btn"
-            href="https://github.com/lokeshzenbook-coder/SaaS-web-application"
+            href="https://github.com/grlokesh96/SaaS-web-application"
             target="_blank"
             rel="noopener"
             >View on GitHub</a
           >
+        </div>
+        <div class="product-preview">
+          <div class="preview-header">
+            <span>nexora / workspace</span>
+            <span>Illustrative preview</span>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-metric">
+              <span>API requests</span>
+              <strong>24,580</strong>
+            </div>
+            <div class="preview-metric">
+              <span>Monthly quota</span>
+              <strong>100,000</strong>
+            </div>
+            <div class="preview-metric">
+              <span>Plan</span>
+              <strong>Pro</strong>
+            </div>
+          </div>
+          <div class="preview-usage">
+            <span>Example quota consumption</span>
+            <progress value="24580" max="100000">24.58%</progress>
+          </div>
         </div>
       </section>
 
@@ -50,41 +76,41 @@
         <h2>Everything you need to launch</h2>
         <div class="grid">
           <div class="card">
-            <h3>🔐 Authentication</h3>
+            <h3>Authentication</h3>
             <p>
               Register, login, and logout with hashed passwords and httpOnly JWT cookies. No
               third-party auth needed.
             </p>
           </div>
           <div class="card">
-            <h3>💳 Subscriptions</h3>
+            <h3>Subscriptions</h3>
             <p>
               Free, Pro, and Enterprise plans with monthly pricing. Simulated checkout that you can
               swap for Stripe.
             </p>
           </div>
           <div class="card">
-            <h3>📊 Usage quotas</h3>
+            <h3>Usage quotas</h3>
             <p>
               Per-month call counters enforce your plan limits and return friendly 429 responses
               when exhausted.
             </p>
           </div>
           <div class="card">
-            <h3>🔑 API keys</h3>
+            <h3>API keys</h3>
             <p>
-              Every account gets a scoped API key to hit your product API with per-plan rate limits.
+              Every account gets an API key to authenticate requests to the product API.
             </p>
           </div>
           <div class="card">
-            <h3>🛡️ Security first</h3>
+            <h3>Security controls</h3>
             <p>
               Security headers, input validation, rate limiting, and no plaintext passwords
               anywhere.
             </p>
           </div>
           <div class="card">
-            <h3>🧪 Tested</h3>
+            <h3>Tested</h3>
             <p>
               An end-to-end API test suite runs with the built-in Node test runner — `npm test`.
             </p>
@@ -94,15 +120,14 @@
 
       <section class="pricing" id="pricing">
         <h2>Simple, predictable pricing</h2>
+        <p class="pricing-note">Demo plans only. No real payments are processed.</p>
         <div class="grid">
           <div class="card">
             <h3>Free</h3>
             <div class="price">$0 <small>/ month</small></div>
             <ul>
               <li>1,000 API calls / month</li>
-              <li>10 req/min rate limit</li>
-              <li>Community support</li>
-            </ul>
+                </ul>
             <a class="btn primary" href="/register">Start free</a>
           </div>
           <div class="card highlight">
@@ -110,9 +135,7 @@
             <div class="price">$29 <small>/ month</small></div>
             <ul>
               <li>100,000 API calls / month</li>
-              <li>100 req/min rate limit</li>
-              <li>Email support</li>
-              <li>Usage analytics</li>
+                  <li>Usage analytics</li>
             </ul>
             <a class="btn primary" href="/register">Start free</a>
           </div>
@@ -121,18 +144,15 @@
             <div class="price">$149 <small>/ month</small></div>
             <ul>
               <li>10,000,000 API calls / month</li>
-              <li>1,000 req/min rate limit</li>
-              <li>SSO &amp; priority support</li>
-              <li>SLA &amp; onboarding</li>
-            </ul>
-            <a class="btn primary" href="/register">Contact sales</a>
+                  </ul>
+            <a class="btn primary" href="/register">Create account</a>
           </div>
         </div>
       </section>
     </div>
 
     <footer>
-      <div class="container">AcmeSaaS starter — built for the SaaS-web-application repo.</div>
+      <div class="container">Nexora developer platform — built for the SaaS-web-application repo.</div>
     </footer>
   </body>
 </html>

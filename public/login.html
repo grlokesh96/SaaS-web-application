@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Log in — Acme SaaS</title>
+    <title>Log in — Nexora</title>
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/nexora.css" />
     <script src="/js/theme.js"></script>
   </head>
-  <body>
+  <body class="auth-page">
     <div class="container">
       <nav class="nav">
-        <a class="brand" href="/">Acme<span>SaaS</span></a>
+        <a class="brand" href="/">Nexora<span>.</span></a>
         <div class="nav-links">
           <a href="/#features">Features</a>
           <a href="/#pricing">Pricing</a>
@@ -27,7 +28,14 @@
         </div>
       </nav>
 
-      <div class="form-wrap">
+      <div class="auth-layout">
+        <aside class="auth-story">
+          <p class="eyebrow">NEXORA / DEVELOPER WORKSPACE</p>
+          <h2>One workspace.<br />More possibilities.</h2>
+          <p>Manage API access, subscription plans and usage from a single interface.</p>
+          <a href="/#features">Explore the platform</a>
+        </aside>
+        <div class="form-wrap">
         <h1>Welcome back</h1>
         <p class="sub">Log in to your account.</p>
         <div class="error" id="error"></div>
@@ -49,6 +57,7 @@
         <p class="small muted" style="margin-top: 16px">
           No account? <a href="/register">Create one</a>.
         </p>
+        </div>
       </div>
     </div>
 
