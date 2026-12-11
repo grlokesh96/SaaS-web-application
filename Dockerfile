@@ -1,7 +1,7 @@
 # ============================================================
 # Stage 1: Dependencies
 # ============================================================
-FROM node:25-alpine AS deps
+FROM node:26-alpine AS deps
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN npm ci \
 # ============================================================
 # Stage 2: Production Runtime
 # ============================================================
-FROM node:25-alpine AS runtime
+FROM node:26-alpine AS runtime
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
