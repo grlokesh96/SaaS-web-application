@@ -1,5 +1,6 @@
 import express from "express";
 import path from "node:path";
+import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { ROOT_DIR } from "./config.js";
 import { securityHeaders } from "./middleware/security.js";
@@ -14,6 +15,7 @@ import apiRoutes from "./routes/api.js";
 export function createApp() {
   const app = express();
 
+  app.use(helmet());
   app.disable("x-powered-by");
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: false }));
