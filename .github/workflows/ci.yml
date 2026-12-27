@@ -188,8 +188,11 @@ jobs:
           project: "saas-web-application"
           path: "."
           format: "SARIF"
-          out: "reports"
-          args: "--failOnCVSS 7 --enableRetired --prettyPrint"
+          # v1.1.0 of this action only accepts project/path/format/others;
+          # the report directory is hardcoded to /github/workspace/reports.
+          # (Previously `out:`/`args:` were passed, which the action ignores
+          # with an "Unexpected input(s)" warning, silently dropping the flags.)
+          others: "--failOnCVSS 7 --enableRetired --prettyPrint"
 
       - name: Upload OWASP Dependency-Check SARIF
         if: always() && steps.owasp-sca.conclusion != 'skipped'
@@ -531,7 +534,10 @@ jobs:
             echo "emoji=✅" >> "$GITHUB_OUTPUT"
           fi
 
+      # Notifications must never fail the pipeline: on PRs where secrets are
+      # unavailable (Dependabot, forks) warn and skip instead of erroring.
       - name: Validate notification config
+        id: config
         run: |
           missing=()
           [[ -z "${{ vars.EMAIL_TO }}" ]] && missing+=("EMAIL_TO (repo variable)")
@@ -540,11 +546,14 @@ jobs:
           [[ -z "${{ secrets.EMAIL_USERNAME }}" ]] && missing+=("EMAIL_USERNAME (secret)")
           [[ -z "${{ secrets.EMAIL_PASSWORD }}" ]] && missing+=("EMAIL_PASSWORD (secret)")
           if [[ ${#missing[@]} -gt 0 ]]; then
-            echo "::error::Missing required config: ${missing[*]}. Set these under Settings > Secrets and variables > Actions."
-            exit 1
+            echo "::warning::Skipping email notification. Missing config: ${missing[*]}. Set these under Settings > Secrets and variables > Actions."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Send email notification
+        if: steps.config.outputs.configured == 'true'
         uses: dawidd6/action-send-mail@94de994a9f6fffee200243214e17002e2920bb59 # v18
         with:
           server_address: ${{ secrets.EMAIL_SMTP_SERVER }}
@@ -620,14 +629,20 @@ jobs:
             echo "color=#2eb67d" >> "$GITHUB_OUTPUT"
           fi
 
+      # Notifications must never fail the pipeline: on PRs where secrets are
+      # unavailable (Dependabot, forks) warn and skip instead of erroring.
       - name: Validate Slack webhook is configured
+        id: config
         run: |
           if [[ -z "${{ secrets.SLACK_WEBHOOK_URL }}" ]]; then
-            echo "::error::SLACK_WEBHOOK_URL secret is not set. Go to Settings > Secrets and variables > Actions > Secrets and add SLACK_WEBHOOK_URL with your Slack Incoming Webhook URL."
-            exit 1
+            echo "::warning::Skipping Slack notification. SLACK_WEBHOOK_URL secret is not set. Go to Settings > Secrets and variables > Actions > Secrets and add SLACK_WEBHOOK_URL with your Slack Incoming Webhook URL."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Send Slack notification
+        if: steps.config.outputs.configured == 'true'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           STATUS_RESULT: ${{ steps.status.outputs.result }}
