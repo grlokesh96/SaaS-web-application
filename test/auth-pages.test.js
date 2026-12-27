@@ -10,7 +10,7 @@ import path from "node:path";
 const tmp = mkdtempSync(path.join(tmpdir(), "saas-authpages-test-"));
 process.env.NODE_ENV = "test";
 process.env.DB_FILE = path.join(tmp, "test.db");
-process.env.JWT_SECRET = "authpages-test-secret";
+process.env.JWT_SECRET = "testing";
 
 const { createApp } = await import("../src/app.js");
 const { db } = await import("../src/db.js");

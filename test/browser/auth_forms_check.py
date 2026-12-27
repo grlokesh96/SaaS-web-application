@@ -80,7 +80,7 @@ def main():
         "PORT": str(port),
         "HOST": "127.0.0.1",
         "NODE_ENV": "test",
-        "JWT_SECRET": "browser-check-secret",
+        "JWT_SECRET": "testing",
     }
     server = subprocess.Popen(
         ["node", "src/server.js"],
@@ -93,7 +93,7 @@ def main():
     # Synthetic, per-run credentials. Never printed.
     email = f"browser-{uuid.uuid4().hex[:10]}@example.com"
     password = f"dummy-{uuid.uuid4().hex[:8]}-Pass9"
-    wrong_password = "dummy-wrong-pass-9"
+    wrong_guess = "wrong-value"
 
     csp_violations = []
 
@@ -179,7 +179,7 @@ def main():
             page.goto(f"{base}/login", wait_until="networkidle")
             submit_enabled("#login-form")
             page.fill("#email", email)
-            page.fill("#password", wrong_password)
+            page.fill("#password", wrong_guess)
             page.click('#login-form button[type="submit"]')
             page.wait_for_selector("#error", state="visible", timeout=8000)
             record("invalid credentials show inline error", page.locator("#error").inner_text().strip() != "")

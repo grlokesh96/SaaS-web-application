@@ -78,7 +78,7 @@ const dbFile = path.join(tmp, "legacy.db");
 
 process.env.NODE_ENV = "test";
 process.env.DB_FILE = dbFile;
-process.env.JWT_SECRET = "plans-test-secret";
+process.env.JWT_SECRET = "testing";
 
 const { createApp } = await import("../src/app.js");
 const { db } = await import("../src/db.js");
@@ -99,7 +99,7 @@ before(async () => {
     body: JSON.stringify({
       name: "Plans Tester",
       email: "plans-tester@example.com",
-      password: "super-secret-123",
+      password: "test-pass",
     }),
   });
   assert.equal(register.status, 201);
