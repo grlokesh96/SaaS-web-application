@@ -50,19 +50,42 @@ db.exec(`
   );
 `);
 
+const quotaNumber = new Intl.NumberFormat("en-US");
+
+// Canonical plan copy derived from the enforced monthly quota, so display
+// text can never contradict the quota the API actually enforces.
+export function quotaLabel(monthlyQuota) {
+  return `${quotaNumber.format(monthlyQuota)} API calls / month`;
+}
+
+const QUOTA_CLAIM_RE = /unlimited|api calls|calls?\s*\/\s*(mo|month)/i;
+
+// Replace any stored quota claim (e.g. legacy "Unlimited calls") with the
+// label derived from monthly_quota. Other features pass through unchanged.
+export function normalizePlanFeatures(features, monthlyQuota) {
+  if (!Array.isArray(features) || !Number.isFinite(monthlyQuota) || monthlyQuota <= 0) {
+    return features;
+  }
+  const derived = quotaLabel(monthlyQuota);
+  const normalized = features.map((feature) =>
+    typeof feature === "string" && QUOTA_CLAIM_RE.test(feature) ? derived : feature,
+  );
+  return [...new Set(normalized)];
+}
+
 const hasPlans = db.prepare("SELECT COUNT(*) AS n FROM plans").get().n > 0;
 if (!hasPlans) {
   const insert = db.prepare(
     "INSERT INTO plans (id, name, price_cents, monthly_quota, api_rate_max, features) VALUES (?, ?, ?, ?, ?, ?)",
   );
-  insert.run("free", "Free", 0, 1000, 10, JSON.stringify(["1k API calls/mo", "Community support"]));
+  insert.run("free", "Free", 0, 1000, 10, JSON.stringify([quotaLabel(1000), "Community support"]));
   insert.run(
     "pro",
     "Pro",
     2900,
     100000,
     100,
-    JSON.stringify(["100k API calls/mo", "Email support", "Rate limit boost"]),
+    JSON.stringify([quotaLabel(100000), "Email support", "Rate limit boost"]),
   );
   insert.run(
     "enterprise",
@@ -70,8 +93,24 @@ if (!hasPlans) {
     14900,
     10000000,
     1000,
-    JSON.stringify(["Unlimited calls", "SSO", "Priority support"]),
+    JSON.stringify([quotaLabel(10000000), "SSO", "Priority support"]),
   );
+}
+
+// Repair stored feature text from older seeds (e.g. "Unlimited calls" on a
+// plan with a finite quota) in place. Users, subscriptions, quotas and
+// prices are untouched; no data reset is needed.
+for (const row of db.prepare("SELECT id, monthly_quota, features FROM plans").all()) {
+  let features;
+  try {
+    features = JSON.parse(row.features);
+  } catch {
+    continue;
+  }
+  const normalized = JSON.stringify(normalizePlanFeatures(features, row.monthly_quota));
+  if (normalized !== row.features) {
+    db.prepare("UPDATE plans SET features = ? WHERE id = ?").run(normalized, row.id);
+  }
 }
 
 export function getPlan(id) {
