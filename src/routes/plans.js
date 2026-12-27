@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { db } from "../db.js";
+import { db, normalizePlanFeatures } from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/errors.js";
 
@@ -12,7 +12,12 @@ router.get(
     const plan = db
       .prepare("SELECT id, name, price_cents, monthly_quota, features FROM plans")
       .all()
-      .map((p) => ({ ...p, features: JSON.parse(p.features) }));
+      // Derive quota copy from monthly_quota so it can never claim
+      // "unlimited" for a plan whose quota the API actually enforces.
+      .map((p) => ({
+        ...p,
+        features: normalizePlanFeatures(JSON.parse(p.features), p.monthly_quota),
+      }));
 
     const subscription = db
       .prepare("SELECT * FROM subscriptions WHERE user_id = ?")

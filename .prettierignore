@@ -16,5 +16,8 @@ DEPLOYMENT.md
 # Terraform (HCL, not a Prettier-supported language)
 terraform/
 
+# Installed agent skills (vendored SKILL.md files, not project code)
+.agents/
+
 # Code of Conduct - excluded per Prettier configuration policy
 CODE_OF_CONDUCT.md
