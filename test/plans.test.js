@@ -69,9 +69,9 @@ const dbFile = path.join(tmp, "legacy.db");
     .run(
       "legacy@example.com",
       "Legacy User",
-      "not-a-real-password-hash",
+      "invalid-hash-value",
       "enterprise",
-      "sk_live_legacy",
+      "legacy-test-key",
     );
   legacy.close();
 }
