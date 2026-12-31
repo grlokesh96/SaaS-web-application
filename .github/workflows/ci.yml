@@ -554,7 +554,7 @@ jobs:
 
       - name: Send email notification
         if: steps.config.outputs.configured == 'true'
-        uses: dawidd6/action-send-mail@94de994a9f6fffee200243214e17002e2920bb59 # v18
+        uses: dawidd6/action-send-mail@23dcd4cda5c371c0d0ce1dc09d65d627bf91018d # v25
         with:
           server_address: ${{ secrets.EMAIL_SMTP_SERVER }}
           server_port: ${{ secrets.EMAIL_SMTP_PORT }}
